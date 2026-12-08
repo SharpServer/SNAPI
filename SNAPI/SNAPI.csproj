@@ -43,8 +43,14 @@
       <Platforms>AnyCPU</Platforms>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <SLRefs Condition="'$(SLRefs)' == '' And '$(SL_REFERENCES)' != ''">$(SL_REFERENCES)</SLRefs>
+        <SLRefs Condition="'$(SLRefs)' == '' And '$(SL_References)' != ''">$(SL_References)</SLRefs>
+        <SLRefsRoot Condition="'$(SLRefs)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'SL_References/Northwood.SCPSL.dll'))</SLRefsRoot>
+        <SLRefs Condition="'$(SLRefs)' == '' And '$(SLRefsRoot)' != ''">$(SLRefsRoot)/SL_References</SLRefs>
+    </PropertyGroup>
+
     <ItemGroup>
-        <PackageReference Include="ExMod.Exiled" Version="$(ExiledVersion)" />
         <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -52,14 +58,23 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="0Harmony" HintPath="$(EXILED_REFERENCES)\0Harmony.dll" Private="false" />
-        <Reference Include="Assembly-CSharp-firstpass" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll" Private="false" />
-        <Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow-Exiled.dll" Private="false" />
-        <Reference Include="Mirror" HintPath="$(EXILED_REFERENCES)\Mirror.dll" Private="false" />
-        <Reference Include="RueI" HintPath="$(EXILED_REFERENCES)\RueI.dll" Private="false" />
-        <Reference Include="Snake" HintPath="$(EXILED_REFERENCES)\Snake.dll" Private="false" />
-        <Reference Include="UnityEngine.CoreModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll" Private="false" />
-        <Reference Include="UnityEngine.PhysicsModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.PhysicsModule.dll" Private="false" />
+        <Reference Include="0Harmony" HintPath="$(SLRefs)\0Harmony.dll" Private="false" />
+        <Reference Include="Northwood.SCPSL" HintPath="$(SLRefs)\Northwood.SCPSL-Publicized.dll" Private="false" />
+        <Reference Include="Assembly-CSharp" HintPath="$(SLRefs)\Assembly-CSharp.dll" Private="false" />
+        <Reference Include="Assembly-CSharp-firstpass" HintPath="$(SLRefs)\Assembly-CSharp-firstpass.dll" Private="false" />
+        <Reference Include="DigitalDust" HintPath="$(SLRefs)\DigitalDust.dll" Private="false" />
+        <Reference Include="Exiled.API" HintPath="$(SLRefs)\Exiled.API.dll" Private="false" />
+        <Reference Include="Exiled.Events" HintPath="$(SLRefs)\Exiled.Events.dll" Private="false" />
+        <Reference Include="Exiled.Permissions" HintPath="$(SLRefs)\Exiled.Permissions.dll" Private="false" />
+        <Reference Include="LabApi" HintPath="$(SLRefs)\LabApi.dll" Private="false" />
+        <Reference Include="NorthwoodLib" HintPath="$(SLRefs)\NorthwoodLib.dll" Private="false" />
+        <Reference Include="CommandSystem.Core" HintPath="$(SLRefs)\CommandSystem.Core.dll" Private="false" />
+        <Reference Include="HintServiceMeow" HintPath="$(SLRefs)\HintServiceMeow-Exiled.dll" Private="false" />
+        <Reference Include="Mirror" HintPath="$(SLRefs)\Mirror.dll" Private="false" />
+        <Reference Include="RueI" HintPath="$(SLRefs)\RueI.dll" Private="false" />
+        <Reference Include="Northwood.Snake" HintPath="$(SLRefs)\Northwood.Snake.dll" Private="false" />
+        <Reference Include="UnityEngine.CoreModule" HintPath="$(SLRefs)\UnityEngine.CoreModule.dll" Private="false" />
+        <Reference Include="UnityEngine.PhysicsModule" HintPath="$(SLRefs)\UnityEngine.PhysicsModule.dll" Private="false" />
     </ItemGroup>
 
 </Project>

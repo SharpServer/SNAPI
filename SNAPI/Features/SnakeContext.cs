@@ -4,6 +4,7 @@
     using System.Collections.Generic;
     using System.Diagnostics;
     using Exiled.API.Features.Items;
+    using InventorySystem.Items;
     using InventorySystem.Items.Keycards;
     using InventorySystem.Items.Keycards.Snake;
     using LabApi.Features.Wrappers;
